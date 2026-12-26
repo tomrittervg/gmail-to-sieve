@@ -90,6 +90,7 @@ def filterToSieve(properties):
 
     #===================================================================================================
     didAction = False
+    fileinto_line = ""
     for action in actions:
         if action == 'label':
             didAction = True
@@ -101,7 +102,7 @@ def filterToSieve(properties):
             if REMOVE_INBOX:
                 folder = folder.replace("INBOX/", "")
             sieve_title = actions[action]
-            sieve_script += "\tfileinto \"" + folder + "\";\n"
+            fileinto_line = "\tfileinto \"" + folder + "\";\n"
         elif action == 'shouldTrash':
             didAction = True
             sieve_script += "\tdiscard;\n"
@@ -123,6 +124,7 @@ def filterToSieve(properties):
     if not didAction:
         return "",""
 
+    sieve_script += fileinto_line
     sieve_script += "}\n"
     if sieve_title:
         sieve_script = sieve_script.replace("XXX_REPLACEME_XXX", sieve_title)
